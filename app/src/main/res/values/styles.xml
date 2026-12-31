@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.AyuAlarm" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#8B7CFF</item>
+        <item name="colorPrimaryVariant">#6757E8</item>
+        <item name="colorSecondary">#52D6C5</item>
+        <item name="android:statusBarColor">#10111A</item>
+        <item name="android:navigationBarColor">#10111A</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

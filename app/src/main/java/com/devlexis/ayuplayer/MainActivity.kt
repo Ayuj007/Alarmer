@@ -54,7 +54,7 @@ private val aqua=Color(0xFF73DCE4)
 class MainActivity:ComponentActivity(){
  override fun onCreate(savedInstanceState:Bundle?){super.onCreate(savedInstanceState);window.statusBarColor=android.graphics.Color.TRANSPARENT;window.navigationBarColor=android.graphics.Color.TRANSPARENT;setContent{AyuTheme{MusicHome()}}}
 }
-@Composable private fun AyuTheme(content:@Composable()->Unit){MaterialTheme(colorScheme=darkColorScheme(primary=violet,secondary=aqua,background=bg,surface=Color(0xFF171B29)),content=content)}
+@Composable private fun AyuTheme(content: @Composable () -> Unit){MaterialTheme(colorScheme=darkColorScheme(primary=violet,secondary=aqua,background=bg,surface=Color(0xFF171B29)),content=content)}
 
 @Composable private fun MusicHome(){
  val context=androidx.compose.ui.platform.LocalContext.current
@@ -113,13 +113,13 @@ class MainActivity:ComponentActivity(){
     !granted->Box(Modifier.weight(1f).fillMaxWidth(),contentAlignment=Alignment.Center){Column(horizontalAlignment=Alignment.CenterHorizontally){Icon(Icons.Default.LibraryMusic,null,tint=violet,modifier=Modifier.size(48.dp));Text("Your music library",color=Color.White,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=12.dp));Text("Allow audio access to scan songs on this device.",color=Color(0xFF8D98B0),fontSize=12.sp);TextButton(onClick={launcher.launch(permission)}){Text("GRANT ACCESS",color=aqua)}}}
     loading->Box(Modifier.weight(1f).fillMaxWidth(),contentAlignment=Alignment.Center){CircularProgressIndicator(color=violet)}
     shown.isEmpty()->Box(Modifier.weight(1f).fillMaxWidth(),contentAlignment=Alignment.Center){Column(horizontalAlignment=Alignment.CenterHorizontally){Icon(if(tab=="ALL")Icons.Default.LibraryMusic else Icons.Default.FavoriteBorder,null,tint=violet,modifier=Modifier.size(48.dp));Text(if(tab=="ALL")"No audio found" else "No favourites yet",color=Color.White,fontWeight=FontWeight.Bold,modifier=Modifier.padding(top=12.dp));Text(if(tab=="ALL")"Add music files to your phone, then refresh." else "Tap the heart on a song to save it.",color=Color(0xFF8D98B0),fontSize=12.sp)}}
-    else->LazyColumn(Modifier.weight(1f),contentPadding=PaddingValues(bottom=10.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){items(shown,key{it.id}){song->SongRow(song,current?.id==song.id&&playing,favourites.contains(song.id.toString()),{play(song)},{favourite(song)})}}
+    else->LazyColumn(Modifier.weight(1f),contentPadding=PaddingValues(bottom=10.dp),verticalArrangement=Arrangement.spacedBy(8.dp)){items(shown, key = { it.id }){song->SongRow(song,current?.id==song.id&&playing,favourites.contains(song.id.toString()),{play(song)},{favourite(song)})}}
    }
    current?.let{MiniPlayer(it,playing,position,duration,{showPlayer=true},{if(playing)controller?.pause() else controller?.play()})}
    Text("LOCAL  •  PRIVATE  •  OFFLINE",color=Color(0xFF58647B),fontSize=9.sp,letterSpacing=2.sp,modifier=Modifier.align(Alignment.CenterHorizontally).padding(vertical=10.dp))
   }
   if(showPlayer&&current!=null)FullPlayer(current!!,playing,position,duration,{showPlayer=false},{controller?.seekTo(it)},{controller?.seekToPreviousMediaItem()},{controller?.seekToNextMediaItem()},{if(playing)controller?.pause() else controller?.play()},{controller?.shuffleModeEnabled=!(controller?.shuffleModeEnabled?:false)},{showEq=true})
-  if(showEq)EqualizerDialog(controller?.audioSessionId?:0){showEq=false}
+  if(showEq)EqualizerDialog(PlaybackService.audioSessionId){showEq=false}
  }
 }
 

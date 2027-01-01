@@ -1,15 +1,17 @@
-# Ayu Player
+# Ayu Player — Audio Edition
 
-Offline-first Android media player starter with separate Audio and Video library modes, local MediaStore discovery, Media3 playback and a glass-inspired Jetpack Compose interface.
+Offline-first Android music player for local audio files. Built with Kotlin, Jetpack Compose, Media3 ExoPlayer and Android audio effects.
 
-## Build on GitHub from your phone
+## Features
+- Audio-only local library. No video browser or video permission.
+- Search by song, artist and album; favourites stored locally.
+- Queue playback, previous/next, seek, shuffle and play/pause.
+- Background playback through MediaSessionService with Android media controls.
+- Full-screen now-playing and compact mini-player.
+- Five-band system Equalizer with Flat, Bass, Vocal and Treble presets. Effects depend on device support.
+- Offline and private: no account, server, ads, analytics or network permission.
 
-1. Open **Actions** in this repository.
-2. Choose **Build Ayu Player APK** and tap **Run workflow**, or push a commit to main.
-3. Download the **AyuPlayer-APK** artifact from the completed run, extract the ZIP and install app-debug.apk.
+## Build from your phone
+Open Actions → Build Ayu Player APK → Run workflow. When green, download the AyuPlayer-Audio-APK artifact, extract it and install app-debug.apk.
 
-The workflow generates the Gradle 8.9 wrapper in the cloud, then runs ./gradlew assembleDebug. This avoids checking in a wrapper JAR manually.
-
-## Important implementation limits
-
-This is a functional first release foundation, not the entire requested feature set. Media3 uses device codecs and extractors, so codec/container, HDR, 4K and high-bitrate support varies by hardware. The current build includes local audio/video browsing, Media3 playback service, mode switching, basic seek/play/pause, shuffle/repeat and glass-inspired Compose controls. Advanced EQ DSP, track/subtitle selection, external subtitle import, PiP, gesture HUD, persistent resume history, album artwork extraction and waveform visualization are not implemented in this version.
+Audio decoding and equalizer effect support depend on the Android device and firmware.

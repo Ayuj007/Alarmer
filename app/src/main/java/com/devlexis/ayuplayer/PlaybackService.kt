@@ -10,23 +10,23 @@ import androidx.media3.session.MediaSessionService
 
 @UnstableApi
 class PlaybackService : MediaSessionService() {
-    private var mediaSession: MediaSession? = null
+    private var session: MediaSession? = null
     override fun onCreate() {
         super.onCreate()
-        val renderers = DefaultRenderersFactory(this).apply {
-            setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)
-            setEnableDecoderFallback(true)
-        }
+        val renderers = DefaultRenderersFactory(this)
+            .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER)
+            .setEnableDecoderFallback(true)
         val player = ExoPlayer.Builder(this, renderers).build().apply {
-            setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)
+            setAudioAttributes(AudioAttributes.Builder().setUsage(C.USAGE_MEDIA)
+                .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build(), true)
             setHandleAudioBecomingNoisy(true)
         }
-        mediaSession = MediaSession.Builder(this, player).build()
+        session = MediaSession.Builder(this, player).build()
     }
-    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = mediaSession
+    override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? = session
     override fun onDestroy() {
-        mediaSession?.run { player.release(); release() }
-        mediaSession = null
+        session?.run { player.release(); release() }
+        session = null
         super.onDestroy()
     }
 }
